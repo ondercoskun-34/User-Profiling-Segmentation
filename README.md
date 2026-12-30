@@ -1,36 +1,86 @@
-# ◈ SegmentIQ — User Profiling & Segmentation
+<div align="center">
+
+# 📊 SegmentIQ
+### User Profiling & Behavioral Segmentation
+
+AI-Powered Behavioral Analytics and User Segmentation Platform
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
 
-An interactive machine learning application for user profiling,
-behavioral segmentation and advertising engagement analysis.
+[![Live Application](https://img.shields.io/badge/Live_Application-SegmentIQ-00897B?style=for-the-badge&logo=streamlit&logoColor=white)](https://segmentiq-ondercoskun.streamlit.app/)
+
+</div>
+
+---
 
 ## 📌 Project Overview
 
-SegmentIQ groups users according to their online behavior,
-social engagement and advertising interactions.
+SegmentIQ is an interactive machine learning application designed
+to analyze online user behavior and identify behavioral segments
+using unsupervised learning techniques.
 
-The project applies unsupervised machine learning techniques
-to identify behavioral patterns and support the exploration
-of personalized marketing strategies.
+The project explores user engagement, online activity and
+advertising interactions to support personalized marketing
+strategies and audience analysis.
+
+An interactive Streamlit dashboard enables users to explore
+behavioral profiles, compare segment characteristics and
+download personalized analysis reports.
+
+---
+
+## 📊 Project Highlights
+
+| Metric | Value |
+|---|---:|
+| Total User Profiles | 1,000 |
+| Original Features | 16 |
+| Selected Behavioral Features | 4 |
+| Clustering Algorithms | 3 |
+| Selected Clusters | 5 |
+| Silhouette Score | 0.2038 |
+| Selected Model | K-Means |
+
+---
+
+## 🖥️ Application Preview
+
+### User Profiling Dashboard
+
+![SegmentIQ Dashboard](dashboard.png)
+
+### Behavioral Analysis and Segmentation Results
+
+![Behavioral Analysis](analysis.png)
+
+### Interactive Analytics and Segment Distribution
+
+![Segment Distribution](analysis1.png)
+
+---
 
 ## 🎯 Project Objectives
 
 - Analyze online user behavior.
-- Identify behavioral user segments.
-- Compare clustering algorithms.
-- Evaluate clustering quality.
-- Develop an interactive Streamlit application.
-- Provide segment-based marketing suggestions.
+- Identify users with similar behavioral characteristics.
+- Evaluate different clustering algorithms.
+- Determine a suitable number of user segments.
+- Explore personalized marketing strategies.
+- Develop an interactive machine learning application.
 
-## 📊 Dataset
+---
 
-The dataset contains 1,000 user profiles and 16 original features.
+## 📂 Dataset
 
-Four behavioral features were selected for clustering.
+The dataset contains 1,000 user profiles and 16 original features,
+including demographic information, online activity and advertising
+interactions.
+
+Four behavioral features were selected for the clustering model.
 
 | Feature | Description |
 |---|---|
@@ -38,6 +88,10 @@ Four behavioral features were selected for clustering.
 | Time Spent Online (hrs/weekday) | Weekday online activity |
 | Time Spent Online (hrs/weekend) | Weekend online activity |
 | Click-Through Rates (CTR) | Advertising click-through rate |
+
+**Dataset:** [user_profiles_for_ads.csv](user_profiles_for_ads.csv)
+
+---
 
 ## 🔍 Project Workflow
 
@@ -47,11 +101,12 @@ Four behavioral features were selected for clustering.
 - Missing value analysis
 - Duplicate record analysis
 - Descriptive statistics
+- Feature selection
 
 ### 2. Data Preprocessing
 
 - Behavioral feature selection
-- Feature scaling with StandardScaler
+- Feature scaling using StandardScaler
 
 ### 3. Machine Learning
 
@@ -59,79 +114,112 @@ Four behavioral features were selected for clustering.
 - Elbow Method
 - Yellowbrick
 - Hierarchical Clustering
+- Dendrogram
 - Agglomerative Clustering
-- DBSCAN
+- DBSCAN Clustering
 
 ### 4. Model Evaluation
 
 - Silhouette Score
 - Cluster distribution analysis
 - Cluster visualization
-- Behavioral segment interpretation
+- Behavioral profile interpretation
+- Model comparison and selection
 
-### 5. Deployment
+### 5. Model Deployment
 
-- Model serialization with Joblib
-- Interactive Streamlit interface
-- Behavioral analytics dashboard
+- Model serialization using Joblib
+- Streamlit web application
+- Interactive Plotly visualizations
+- Downloadable CSV reports
+
+---
 
 ## 📈 Model Performance
 
-| Algorithm | Clusters | Silhouette Score |
+| Algorithm | Number of Clusters | Silhouette Score |
 |---|---:|---:|
-| K-Means | 5 | 0.2038 |
+| **K-Means** | **5** | **0.2038** |
 | Agglomerative Clustering | 5 | 0.1516 |
 | DBSCAN | 35 | Not calculated |
 
+### Cluster Selection
+
 The Elbow Method suggested five clusters.
 
-Although eight clusters achieved the highest silhouette
-score among the tested configurations, five clusters were
-selected to provide simpler and more interpretable profiles.
+Eight clusters achieved the highest Silhouette Score of 0.2267
+among the tested configurations. Five clusters were selected
+to provide simpler and more interpretable behavioral profiles.
 
-DBSCAN identified 731 users as noise under the tested
-parameter configuration.
+### DBSCAN Evaluation
 
-K-Means was selected for the application because it achieved
-a higher silhouette score than five-cluster Agglomerative
-Clustering and supports assignment of new users.
+DBSCAN identified 35 clusters and classified 731 users
+(73.1%) as noise under the tested parameters.
+
+The high proportion of unassigned observations limited its
+suitability for this application.
+
+### Selected Model
+
+K-Means was selected for deployment based on its performance
+relative to five-cluster Agglomerative Clustering, interpretability
+and ability to assign new users to existing clusters.
+
+---
 
 ## 👥 User Segments
 
-| Cluster | Segment | Users |
-|---|---|---:|
-| 0 | Selective Clickers | 161 |
-| 1 | Social Enthusiasts | 222 |
-| 2 | Weekend Responders | 213 |
-| 3 | Active Browsers | 202 |
-| 4 | Low Engagement Users | 202 |
-| | **Total** | **1,000** |
+| Cluster | User Segment | Users | Percentage |
+|---|---|---:|---:|
+| 0 | Selective Clickers | 161 | 16.1% |
+| 1 | Social Enthusiasts | 222 | 22.2% |
+| 2 | Weekend Responders | 213 | 21.3% |
+| 3 | Active Browsers | 202 | 20.2% |
+| 4 | Low Engagement Users | 202 | 20.2% |
+| | **Total** | **1,000** | **100%** |
 
-### Cluster 0 — Selective Clickers
+### 🔵 Cluster 0 — Selective Clickers
 
-Users with relatively low social engagement and
-comparatively high advertising click-through rates.
+Users with relatively low social engagement and comparatively
+high advertising click-through rates.
 
-### Cluster 1 — Social Enthusiasts
+**Suggested Strategy:** Personalized advertisements and
+relevant product recommendations.
+
+### 🟣 Cluster 1 — Social Enthusiasts
 
 Users with the highest average number of likes and reactions.
 
-### Cluster 2 — Weekend Responders
+**Suggested Strategy:** Interactive content, community campaigns
+and social media promotions.
 
-Users with high weekend activity and the highest
-average advertising click-through rate.
+### 🟢 Cluster 2 — Weekend Responders
 
-### Cluster 3 — Active Browsers
-
-Users with the longest average online activity and
-relatively low advertising engagement.
-
-### Cluster 4 — Low Engagement Users
-
-Users with the lowest average weekday activity and
+Users with high weekend activity and the highest average
 advertising click-through rate.
 
-## 📊 Cluster Averages
+**Suggested Strategy:** Weekend campaigns, special offers
+and personalized advertisements.
+
+### 🟠 Cluster 3 — Active Browsers
+
+Users with the longest average online activity and relatively
+low advertising click-through rates.
+
+**Suggested Strategy:** Educational videos, informative content
+and brand awareness campaigns.
+
+### 🔴 Cluster 4 — Low Engagement Users
+
+Users with the lowest average weekday activity and advertising
+click-through rate.
+
+**Suggested Strategy:** Re-engagement campaigns and
+introductory offers.
+
+---
+
+## 📉 Behavioral Segment Averages
 
 | Cluster | Likes | Weekday Hours | Weekend Hours | CTR |
 |---|---:|---:|---:|---:|
@@ -141,32 +229,51 @@ advertising click-through rate.
 | 3 | 5,634 | 3.90 | 6.30 | 8.94% |
 | 4 | 3,908 | 1.60 | 4.44 | 4.95% |
 
-## 💻 Application Features
+---
 
-- Interactive behavioral data entry
-- Real-time cluster assignment
-- Sample user profiles
-- Personalized behavioral insights
+## 🚀 Application Features
+
+- Interactive user data entry
+- Five predefined sample user profiles
+- Real-time behavioral segmentation
+- Color-coded segment results
+- Behavioral insights
 - Segment-based marketing suggestions
-- Interactive radar chart
-- User and segment comparison
+- Interactive radar charts
+- User and segment average comparisons
 - Cluster distribution visualization
+- Training data range warnings
 - Downloadable CSV analysis reports
+- Responsive dashboard design
 
-## 🖼️ Application Preview
+---
 
-![SegmentIQ Dashboard](dashboard.png)
+## 🧪 Sample Input
 
-![SegmentIQ Analysis](analysis.png)
+| Feature | Example Value |
+|---|---:|
+| Likes and Reactions | 4,636 |
+| Weekday Online Time | 1.83 hours |
+| Weekend Online Time | 6.04 hours |
+| Click-Through Rate | 17.77% |
+
+### Expected Result
+
+**Cluster 2 — Weekend Responders**
+
+This segment demonstrates high weekend activity and the
+highest average advertising click-through rate.
+
+---
 
 ## 🛠️ Technologies
 
 | Technology | Purpose |
 |---|---|
 | Python | Programming |
-| Pandas | Data analysis |
+| Pandas | Data manipulation |
 | NumPy | Numerical operations |
-| Scikit-learn | Machine learning |
+| Scikit-learn | Machine learning and preprocessing |
 | Matplotlib | Data visualization |
 | Seaborn | Statistical visualization |
 | SciPy | Hierarchical clustering |
@@ -174,85 +281,103 @@ advertising click-through rate.
 | Plotly | Interactive charts |
 | Joblib | Model serialization |
 | Streamlit | Web application |
+| HTML & CSS | User interface design |
 
-## 📂 Project Structure
+---
+
+## 📁 Project Structure
 
 ```text
 User-Profiling-Segmentation/
 │
+├── 9-UserProfilingSegmentation.ipynb
 ├── app.py
 ├── model.pkl
 ├── scaler.pkl
 ├── columns.pkl
 ├── user_profiles_for_ads.csv
-├── 9-UserProfilingSegmentation.ipynb
 ├── requirements.txt
 ├── README.md
 ├── dashboard.png
-└── analysis.png
+├── analysis.png
+└── analysis1.png
 ```
 
-## ⚙️ Installation
+---
 
-Clone the repository.
+## ⚙️ Installation and Usage
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/ondercoskun-34/User-Profiling-Segmentation.git
 ```
 
-Navigate to the project directory.
+### 2. Navigate to the project directory
 
 ```bash
 cd User-Profiling-Segmentation
 ```
 
-Install application dependencies.
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the application.
+### 4. Run the Streamlit application
 
 ```bash
 streamlit run app.py
 ```
 
-The notebook additionally requires Matplotlib, Seaborn,
-SciPy, Yellowbrick and Jupyter.
+The Jupyter Notebook additionally requires Matplotlib,
+Seaborn, SciPy, Yellowbrick and Jupyter.
 
-## 🚀 Live Application
+---
 
-[Launch SegmentIQ](YOUR_STREAMLIT_URL)
-
-## 💡 Business Applications
+## 💼 Business Applications
 
 - Customer behavior analysis
 - Audience segmentation
 - Personalized advertising
 - Digital marketing research
 - User engagement analysis
+- Customer retention strategies
 - Campaign planning
-
-## ⚠️ Model Limitations
-
-The silhouette score indicates limited separation between
-the identified clusters.
-
-The application provides exploratory user profiles and
-illustrative marketing recommendations.
-
-The recommendations have not been validated through
-real-world advertising experiments.
-
-## 👨‍💻 Author
-
-**Önder Coşkun**
-
-Data Scientist
-
-[GitHub Profile](https://github.com/ondercoskun-34)
 
 ---
 
-Machine Learning • Behavioral Analytics • User Segmentation
+## ⚠️ Model Limitations
+
+The Silhouette Score indicates limited separation between
+the identified behavioral segments.
+
+The application provides exploratory user profiles.
+Marketing recommendations are illustrative and have not
+been validated through real-world advertising experiments.
+
+---
+
+## 🔗 Project Links
+
+- [Live Streamlit Application](https://segmentiq-ondercoskun.streamlit.app/)
+- [GitHub Repository](https://github.com/ondercoskun-34/User-Profiling-Segmentation)
+- [Jupyter Notebook](9-UserProfilingSegmentation.ipynb)
+- [Dataset](user_profiles_for_ads.csv)
+
+---
+
+<div align="center">
+
+## 👨‍💻 Author
+
+### Önder Coşkun
+
+**Data Scientist**
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ondercoskun-34)
+
+Machine Learning • Data Science • Behavioral Analytics
+
+</div>
